@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha Escala</title>
+<meta name="app-version" content="1.0">
+<meta name="theme-color" content="#6d28a8">
+<meta name="description" content="Minha Escala — plantões e folgas da letra D, dezembro de 2026 a dezembro de 2027.">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--roxo:#6d28a8;--roxo2:#f3e8fd;--dia:#f59e0b;--dia2:#fef3c7;--noite:#1e3a5f;--noite2:#dbeafe;--folga:#16a34a;--folga2:#dcfce7;--tx:#221733;--mu:#6b6480;--bd:#e6ddf2;--card:#fff;--bg:#faf7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+main{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:24px;margin:4px 0 2px}h2{font-size:18px;margin:0 0 8px}
+.mu{color:var(--mu);font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(109,40,168,.06)}
+.hero{border-radius:20px;padding:20px;color:#fff;margin-bottom:12px;background:linear-gradient(135deg,#7c3aed,#6d28a8)}
+.hero.dia{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.hero.noite{background:linear-gradient(135deg,#1e3a5f,#0f2440)}
+.hero.folga{background:linear-gradient(135deg,#22c55e,#15803d)}
+.hero .big{font-size:30px;font-weight:800;line-height:1.15}
+.hero .sub{opacity:.92;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}}
+button{font:inherit;border:0;border-radius:12px;padding:14px 16px;background:var(--roxo);color:#fff;font-weight:700;cursor:pointer;min-height:52px}
+button.s{background:var(--roxo2);color:var(--roxo)}
+button.d{background:transparent;color:var(--mu);padding:8px;min-height:40px}
+input,select,textarea{font:inherit;color:var(--tx);background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px;width:100%;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.legenda{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.legenda span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--bd);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.dot{width:14px;height:14px;border-radius:4px;display:inline-block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dow{text-align:center;font-size:12px;font-weight:700;color:var(--mu);padding:4px 0}
+.cal .day{position:relative;border:1px solid var(--bd);border-radius:10px;min-height:54px;padding:5px 4px;text-align:center;background:#fff;cursor:pointer;color:var(--tx)}
+.cal .day b{font-size:16px;display:block}
+.cal .day small{font-size:10px;font-weight:700;display:block;line-height:1.1}
+.cal .day.dia{background:var(--dia2);border-color:var(--dia)}
+.cal .day.noite{background:var(--noite2);border-color:var(--noite)}
+.cal .day.folga{background:var(--folga2);border-color:#86efac}
+.cal .day.fora{opacity:.35}
+.cal .day.hoje{outline:3px solid var(--roxo);outline-offset:-1px}
+.cal .day.ajuste{box-shadow:inset 0 0 0 2px #db2777}
+.cal .day .fer{position:absolute;top:2px;right:4px;font-size:10px}
+.cal .day .fds{position:absolute;top:2px;left:4px;width:6px;height:6px;border-radius:50%;background:#c4b5fd}
+.li{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid var(--bd);align-items:center}
+.li:last-child{border-bottom:0}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.tag.dia{background:var(--dia2);color:#92400e}.tag.noite{background:var(--noite2);color:var(--noite)}.tag.folga{background:var(--folga2);color:#166534}.tag.ajuste{background:#fce7f3;color:#9d174d}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--bd);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+nav button{flex:1;background:none;color:var(--mu);font-size:11px;padding:6px 2px;font-weight:600;min-height:52px}
+nav button b{display:block;font-size:20px}nav button.on{color:var(--roxo)}
+.modal{position:fixed;inset:0;background:rgba(20,10,35,.55);display:none;align-items:flex-end;z-index:40}
+.modal.open{display:flex}
+.sheet{background:#fff;border-radius:20px 20px 0 0;padding:20px;width:100%;max-width:640px;margin:0 auto;max-height:92vh;overflow:auto}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.opcoes button.sel{outline:3px solid var(--roxo)}
+.resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.resumo div{background:var(--roxo2);border-radius:12px;padding:10px 4px}
+.resumo b{font-size:22px;display:block}
+@media(max-width:420px){.resumo{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<script>
+/* Minha Escala v1.0 — letra D, dez/2026 (do dia 16) a dez/2027.
+   Dados extraídos do PDF oficial da escala, sem extrapolar. */
+var ESCALA={"2026-12-16": "dia", "2026-12-19": "dia", "2026-12-20": "dia", "2026-12-21": "dia", "2026-12-24": "dia", "2026-12-25": "dia", "2026-12-28": "noite", "2026-12-29": "noite", "2026-12-30": "noite", "2027-01-02": "noite", "2027-01-03": "noite", "2027-01-07": "noite", "2027-01-08": "noite", "2027-01-12": "dia", "2027-01-13": "dia", "2027-01-16": "dia", "2027-01-17": "dia", "2027-01-18": "dia", "2027-01-21": "dia", "2027-01-22": "dia", "2027-01-25": "noite", "2027-01-26": "noite", "2027-01-27": "noite", "2027-01-30": "noite", "2027-01-31": "noite", "2027-02-04": "noite", "2027-02-05": "noite", "2027-02-09": "dia", "2027-02-10": "dia", "2027-02-13": "dia", "2027-02-14": "dia", "2027-02-15": "dia", "2027-02-18": "dia", "2027-02-19": "dia", "2027-02-22": "noite", "2027-02-23": "noite", "2027-02-24": "noite", "2027-02-27": "noite", "2027-02-28": "noite", "2027-03-04": "noite", "2027-03-05": "noite", "2027-03-09": "dia", "2027-03-10": "dia", "2027-03-13": "dia", "2027-03-14": "dia", "2027-03-15": "dia", "2027-03-18": "dia", "2027-03-19": "dia", "2027-03-22": "noite", "2027-03-23": "noite", "2027-03-24": "noite", "2027-03-27": "noite", "2027-03-28": "noite", "2027-04-01": "noite", "2027-04-02": "noite", "2027-04-06": "dia", "2027-04-07": "dia", "2027-04-10": "dia", "2027-04-11": "dia", "2027-04-12": "dia", "2027-04-15": "dia", "2027-04-16": "dia", "2027-04-19": "noite", "2027-04-20": "noite", "2027-04-21": "noite", "2027-04-24": "noite", "2027-04-25": "noite", "2027-04-29": "noite", "2027-04-30": "noite", "2027-05-04": "dia", "2027-05-05": "dia", "2027-05-08": "dia", "2027-05-09": "dia", "2027-05-10": "dia", "2027-05-13": "dia", "2027-05-14": "dia", "2027-05-17": "noite", "2027-05-18": "noite", "2027-05-19": "noite", "2027-05-22": "noite", "2027-05-23": "noite", "2027-05-27": "noite", "2027-05-28": "noite", "2027-06-01": "dia", "2027-06-02": "dia", "2027-06-05": "dia", "2027-06-06": "dia", "2027-06-07": "dia", "2027-06-10": "dia", "2027-06-11": "dia", "2027-06-14": "noite", "2027-06-15": "noite", "2027-06-16": "noite", "2027-06-19": "noite", "2027-06-20": "noite", "2027-06-24": "noite", "2027-06-25": "noite", "2027-06-29": "dia", "2027-06-30": "dia", "2027-07-03": "dia", "2027-07-04": "dia", "2027-07-05": "dia", "2027-07-08": "dia", "2027-07-09": "dia", "2027-07-12": "noite", "2027-07-13": "noite", "2027-07-14": "noite", "2027-07-17": "noite", "2027-07-18": "noite", "2027-07-22": "noite", "2027-07-23": "noite", "2027-07-27": "dia", "2027-07-28": "dia", "2027-07-31": "dia", "2027-08-01": "dia", "2027-08-02": "dia", "2027-08-05": "dia", "2027-08-06": "dia", "2027-08-09": "noite", "2027-08-10": "noite", "2027-08-11": "noite", "2027-08-14": "noite", "2027-08-15": "noite", "2027-08-19": "noite", "2027-08-20": "noite", "2027-08-24": "dia", "2027-08-25": "dia", "2027-08-28": "dia", "2027-08-29": "dia", "2027-08-30": "dia", "2027-09-02": "dia", "2027-09-03": "dia", "2027-09-06": "noite", "2027-09-07": "noite", "2027-09-08": "noite", "2027-09-11": "noite", "2027-09-12": "noite", "2027-09-16": "noite", "2027-09-17": "noite", "2027-09-21": "dia", "2027-09-22": "dia", "2027-09-25": "dia", "2027-09-26": "dia", "2027-09-27": "dia", "2027-09-30": "dia", "2027-10-01": "dia", "2027-10-04": "noite", "2027-10-05": "noite", "2027-10-06": "noite", "2027-10-09": "noite", "2027-10-10": "noite", "2027-10-14": "noite", "2027-10-15": "noite", "2027-10-19": "dia", "2027-10-20": "dia", "2027-10-23": "dia", "2027-10-24": "dia", "2027-10-25": "dia", "2027-10-28": "dia", "2027-10-29": "dia", "2027-11-01": "noite", "2027-11-02": "noite", "2027-11-03": "noite", "2027-11-06": "noite", "2027-11-07": "noite", "2027-11-11": "noite", "2027-11-12": "noite", "2027-11-16": "dia", "2027-11-17": "dia", "2027-11-20": "dia", "2027-11-21": "dia", "2027-11-22": "dia", "2027-11-25": "dia", "2027-11-26": "dia", "2027-11-29": "noite", "2027-11-30": "noite", "2027-12-01": "noite", "2027-12-04": "noite", "2027-12-05": "noite", "2027-12-09": "noite", "2027-12-10": "noite", "2027-12-14": "dia", "2027-12-15": "dia", "2027-12-18": "dia", "2027-12-19": "dia", "2027-12-20": "dia", "2027-12-23": "dia", "2027-12-24": "dia", "2027-12-27": "noite", "2027-12-28": "noite", "2027-12-29": "noite"};
+var INICIO='2026-12-16', FIM='2027-12-31';
+var FERIADOS={'2026-12-25':'Natal','2027-01-01':'Ano Novo','2027-02-08':'Carnaval','2027-02-09':'Carnaval','2027-02-10':'Quarta de Cinzas','2027-03-26':'Sexta-feira Santa','2027-04-21':'Tiradentes','2027-05-01':'Dia do Trabalho','2027-05-27':'Corpus Christi','2027-09-07':'Independência','2027-10-12':'Nossa Senhora Aparecida','2027-11-02':'Finados','2027-11-15':'Proclamação da República','2027-11-20':'Consciência Negra','2027-12-25':'Natal'};
+var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+var DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+var ajustes={};
+try{ajustes=JSON.parse(localStorage.getItem('minha-escala-ajustes')||'{}')||{}}catch(e){ajustes={}}
+var tab='inicio';
+var hojeReal=new Date();
+var mesAtual=hojeReal.getFullYear()*12+hojeReal.getMonth();
+var MINMES=2026*12+11, MAXMES=2027*12+11;
+if(mesAtual<MINMES)mesAtual=MINMES; if(mesAtual>MAXMES)mesAtual=MAXMES;
+function pad(n){return (n<10?'0':'')+n}
+function ds(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2],12)}
+function addDias(s,n){var d=parse(s);d.setDate(d.getDate()+n);return ds(d)}
+function hoje(){return ds(new Date())}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(s){var d=parse(s);return DIAS[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear()}
+function fmtCurto(s){var d=parse(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()}
+function naEscala(s){return s>=INICIO&&s<=FIM}
+function base(s){return ESCALA[s]||'folga'}
+function efetivo(s){var a=ajustes[s];if(a&&a.tipo){if(a.tipo==='folga-extra'||a.tipo==='troca-folga')return'folga';if(a.tipo==='plantao-dia'||a.tipo==='troca-dia')return'dia';if(a.tipo==='plantao-noite'||a.tipo==='troca-noite')return'noite'}return base(s)}
+function rotulo(t){return t==='dia'?'Plantão de Dia · 07–19':t==='noite'?'Plantão de Noite · 19–07':'Folga'}
+function emoji(t){return t==='dia'?'☀️':t==='noite'?'🌙':'🌿'}
+function salvar(){try{localStorage.setItem('minha-escala-ajustes',JSON.stringify(ajustes))}catch(e){} if(window.escalaCloud)window.escalaCloud.set({ajustes:ajustes,atualizadoEm:Date.now()}).catch(function(){})}
+function proximo(de,tipo){var s=de;for(var i=0;i<400;i++){s=addDias(s,1);if(!naEscala(s))return null;var t=efetivo(s);if(tipo==='plantao'&&t!=='folga')return s;if(tipo==='folga'&&t==='folga')return s}return null}
+function legenda(){return '<div class="legenda"><span><i class="dot" style="background:var(--dia)"></i>☀️ Dia 07–19</span><span><i class="dot" style="background:var(--noite)"></i>🌙 Noite 19–07</span><span><i class="dot" style="background:var(--folga)"></i>🌿 Folga</span><span>⭐ feriado</span><span><i class="dot" style="background:#db2777"></i>ajuste seu</span></div>'}
+function cartaoDia(titulo,s){if(!s)return '<div class="card"><h2>'+titulo+'</h2><div class="mu">Fora do período da escala (até 31/12/2027).</div></div>';var t=efetivo(s);return '<div class="card"><h2>'+titulo+'</h2><div style="font-size:20px;font-weight:800">'+emoji(t)+' '+rotulo(t)+'</div><div class="mu">'+fmt(s)+(FERIADOS[s]?' · ⭐ '+esc(FERIADOS[s]):'')+'</div>'+(ajustes[s]?'<div style="margin-top:6px"><span class="tag ajuste">ajuste seu</span> <span class="mu">escala original: '+rotulo(base(s))+'</span></div>':'')+'</div>'}
+function vInicio(){var h=hoje(),dentro=naEscala(h),t=dentro?efetivo(h):null;
+ var hero=dentro?'<div class="hero '+t+'"><div class="sub">Hoje · '+fmt(h)+'</div><div class="big">'+emoji(t)+' '+(t==='folga'?'Hoje é folga!':rotulo(t))+'</div><div class="sub">'+(t==='dia'?'Plantão das 07h às 19h':t==='noite'?'Plantão das 19h às 07h':'Aproveite seu descanso 🌿')+(FERIADOS[h]?' · ⭐ '+esc(FERIADOS[h]):'')+'</div></div>'
+ :'<div class="hero"><div class="sub">Hoje · '+fmt(h)+'</div><div class="big">📅 Minha Escala</div><div class="sub">Escala da letra D de 16/12/2026 a 31/12/2027.</div></div>';
+ var ref=dentro?h:INICIO;
+ return '<h1>📅 Minha Escala</h1><div class="mu" style="margin-bottom:12px">Letra <b>D</b> · Dia 07–19 · Noite 19–07</div>'+hero
+ +'<div class="grid2">'+cartaoDia('Próximo plantão',proximo(ref,'plantao'))+cartaoDia('Próxima folga',proximo(ref,'folga'))+'</div>'
+ +'<div class="card"><h2>Como usar</h2><div class="mu">Toque num dia do calendário para registrar troca, folga extra, plantão extra ou observação. A escala original continua aparecendo como base.</div><div class="row" style="margin-top:12px"><button onclick="go(\'calendario\')">Ver calendário</button><button class="s" onclick="go(\'lista\')">Próximos 30 dias</button></div></div>'
+ +'<div class="card" id="contaCard">'+contaHtml()+'</div>'}
+function contaHtml(){if(window.escalaUser)return '<h2>☁️ Sua conta</h2><div class="mu">Conectada como '+esc(window.escalaUser.email||'')+'. Seus ajustes ficam salvos também na nuvem.</div><button class="s" style="margin-top:10px" onclick="fbOut()">Sair da conta</button>';
+ return '<h2>☁️ Salvar na nuvem (opcional)</h2><div class="mu">Entre com o mesmo e-mail e senha do VivaBem para guardar seus ajustes. Sem entrar, o app funciona igual neste aparelho.</div><div id="am2" class="mu" style="margin:8px 0;color:#b91c1c;font-weight:600"></div><input id="em" type="email" placeholder="Seu e-mail" autocomplete="email"><input id="pw2" type="password" placeholder="Sua senha" autocomplete="current-password"><div class="row"><button onclick="fbIn()">Entrar</button><button class="s" onclick="fbReset()">Esqueci a senha</button></div>'}
+function resumoMes(ano,mes){var ultimo=new Date(ano,mes+1,0).getDate(),dia=0,noite=0,folga=0;
+ for(var d=1;d<=ultimo;d++){var s=ano+'-'+pad(mes+1)+'-'+pad(d);if(!naEscala(s))continue;var t=efetivo(s);if(t==='dia')dia++;else if(t==='noite')noite++;else folga++}
+ return{dia:dia,noite:noite,folga:folga,horas:(dia+noite)*12}}
+function vCalendario(){var ano=Math.floor(mesAtual/12),mes=mesAtual%12;
+ var primeiro=new Date(ano,mes,1),ultimo=new Date(ano,mes+1,0).getDate(),ini=primeiro.getDay(),h=hoje();
+ var cel='';['dom','seg','ter','qua','qui','sex','sáb'].forEach(function(x){cel+='<div class="dow">'+x+'</div>'});
+ for(var i=0;i<ini;i++)cel+='<div></div>';
+ for(var d=1;d<=ultimo;d++){var s=ano+'-'+pad(mes+1)+'-'+pad(d),dentro=naEscala(s),t=dentro?efetivo(s):'fora',dow=new Date(ano,mes,d).getDay();
+  cel+='<div class="day '+t+(s===h?' hoje':'')+(ajustes[s]?' ajuste':'')+'" '+(dentro?'onclick="abrirDia(\''+s+'\')"':'')+'>'+((dow===0||dow===6)?'<span class="fds"></span>':'')+(FERIADOS[s]?'<span class="fer">⭐</span>':'')+'<b>'+d+'</b><small>'+(dentro?(t==='dia'?'☀️ Dia':t==='noite'?'🌙 Noite':'🌿 Folga'):'—')+'</small></div>'}
+ var r=resumoMes(ano,mes);
+ return '<h1>🗓️ Calendário</h1>'+legenda()
+ +'<div class="card"><div class="row" style="align-items:center"><button class="s" '+(mesAtual<=MINMES?'disabled style="opacity:.4"':'')+' onclick="mudaMes(-1)">◀</button><div style="text-align:center;font-size:20px;font-weight:800;">'+MESES[mes].charAt(0).toUpperCase()+MESES[mes].slice(1)+' de '+ano+'</div><button class="s" '+(mesAtual>=MAXMES?'disabled style="opacity:.4"':'')+' onclick="mudaMes(1)">▶</button></div>'
+ +'<div class="cal" style="margin-top:12px">'+cel+'</div><div class="mu" style="margin-top:10px">Toque num dia para ver detalhes ou registrar ajuste. Bolinha roxa = fim de semana.</div></div>'
+ +'<div class="card"><h2>Resumo de '+MESES[mes]+'</h2><div class="resumo"><div><b>'+r.dia+'</b>☀️ Dia</div><div><b>'+r.noite+'</b>🌙 Noite</div><div><b>'+r.horas+'h</b>total</div><div><b>'+r.folga+'</b>🌿 folgas</div></div>'+(ano===2026&&mes===11?'<div class="mu" style="margin-top:8px">Dezembro conta a partir do dia 16, quando começa esta escala.</div>':'')+'</div>'}
+function mudaMes(n){mesAtual=Math.max(MINMES,Math.min(MAXMES,mesAtual+n));render()}
+function vLista(){var h=hoje(),ini=naEscala(h)?h:INICIO,html='<h1>📋 Próximos 30 dias</h1>'+legenda(),semanaAtual='';
+ for(var i=0;i<30;i++){var s=addDias(ini,i);if(!naEscala(s))break;var d=parse(s),t=efetivo(s);
+  var seg=addDias(s,-((d.getDay()+6)%7));
+  if(seg!==semanaAtual){semanaAtual=seg;html+='</div><div class="card"><h2>Semana de '+fmtCurto(seg)+'</h2>'}
+  html+='<div class="li" onclick="abrirDia(\''+s+'\')" style="cursor:pointer"><span><b>'+(s===h?'Hoje · ':'')+fmt(s)+'</b>'+(FERIADOS[s]?'<div class="mu">⭐ '+esc(FERIADOS[s])+'</div>':'')+(ajustes[s]&&ajustes[s].obs?'<div class="mu">'+esc(ajustes[s].obs)+'</div>':'')+'</span><span><span class="tag '+t+'">'+emoji(t)+' '+(t==='dia'?'Dia 07–19':t==='noite'?'Noite 19–07':'Folga')+'</span>'+(ajustes[s]?' <span class="tag ajuste">ajuste</span>':'')+'</span></div>'}
+ return html+'</div>'}
+var diaSel=null,tipoSel='';
+function abrirDia(s){diaSel=s;var a=ajustes[s]||{};tipoSel=a.tipo||'';
+ var op=[['','Sem ajuste'],['troca-folga','🔄 Troca: folga neste dia'],['troca-dia','🔄 Troca: plantão de Dia'],['troca-noite','🔄 Troca: plantão de Noite'],['folga-extra','🌿 Folga extra'],['plantao-dia','☀️ Plantão extra de Dia'],['plantao-noite','🌙 Plantão extra de Noite']];
+ document.getElementById('sheet').innerHTML='<h2>'+fmt(s)+'</h2>'
+ +'<div class="mu">Escala original (letra D): <b>'+emoji(base(s))+' '+rotulo(base(s))+'</b>'+(FERIADOS[s]?' · ⭐ '+esc(FERIADOS[s]):'')+'</div>'
+ +'<div class="opcoes">'+op.map(function(o){return '<button type="button" class="'+(tipoSel===o[0]?'s sel':'s')+'" onclick="selTipo(\''+o[0]+'\',this)">'+o[1]+'</button>'}).join('')+'</div>'
+ +'<label class="mu">Observação</label><textarea id="obs" rows="2" placeholder="Ex.: troquei com a colega da letra B">'+esc(a.obs||'')+'</textarea>'
+ +'<div class="row"><button onclick="salvarDia()">Salvar</button><button class="s" onclick="fechar()">Cancelar</button></div>'
+ +(ajustes[s]?'<button class="d" style="width:100%" onclick="apagarAjuste()">Apagar ajuste deste dia</button>':'');
+ document.getElementById('modal').classList.add('open')}
+function selTipo(t,btn){tipoSel=t;var bs=btn.parentNode.querySelectorAll('button');bs.forEach(function(b){b.classList.remove('sel')});btn.classList.add('sel')}
+function fechar(){document.getElementById('modal').classList.remove('open')}
+function salvarDia(){var obs=document.getElementById('obs').value.trim();
+ if(!tipoSel&&!obs)delete ajustes[diaSel];else ajustes[diaSel]={tipo:tipoSel,obs:obs};
+ salvar();fechar();render()}
+function apagarAjuste(){delete ajustes[diaSel];salvar();fechar();render()}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)fechar()});
+function go(t){tab=t;render();window.scrollTo(0,0)}
+window.render=function(){var app=document.getElementById('app');
+ app.innerHTML=tab==='inicio'?vInicio():tab==='calendario'?vCalendario():vLista();
+ var nav=[['inicio','🏠','Início'],['calendario','🗓️','Calendário'],['lista','📋','Próximos']];
+ document.getElementById('nav').innerHTML=nav.map(function(n){return '<button class="'+(tab===n[0]?'on':'')+'" onclick="go(\''+n[0]+'\')"><b>'+n[1]+'</b>'+n[2]+'</button>'}).join('')}
+window.aplicarAjustesNuvem=function(nuvem){if(nuvem&&typeof nuvem==='object'){ajustes=nuvem;try{localStorage.setItem('minha-escala-ajustes',JSON.stringify(ajustes))}catch(e){}render()}};
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyC1LC72HxyFa3RTHy1D8IzL_hfCCd7a6us",authDomain:"meu-projeto-de-saude.firebaseapp.com",projectId:"meu-projeto-de-saude",storageBucket:"meu-projeto-de-saude.firebasestorage.app",messagingSenderId:"638848839267",appId:"1:638848839267:web:3eb054f47b772bffa55256"}
+const appFb=initializeApp(firebaseConfig),authFb=getAuth(appFb),dbFb=getFirestore(appFb);
+const q=s=>document.querySelector(s);
+const msgLogin=t=>{const e=q('#am2');if(e)e.textContent=t};
+const em=()=>q('#em').value.trim(),pw=()=>q('#pw2').value;
+const ERROS={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/invalid-email':'E-mail inválido.','auth/missing-password':'Informe a senha.','auth/too-many-requests':'Muitas tentativas. Aguarde alguns minutos.','auth/network-request-failed':'Sem conexão com a internet. Tente de novo.','auth/user-not-found':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/missing-email':'Informe o e-mail.'};
+const mostrarErro=e=>msgLogin(ERROS[e&&e.code]||'Não foi possível concluir agora. Tente de novo.');
+window.fbIn=()=>signInWithEmailAndPassword(authFb,em(),pw()).catch(mostrarErro);
+window.fbReset=()=>em()?sendPasswordResetEmail(authFb,em()).then(()=>msgLogin('Enviamos um link de redefinição para o seu e-mail.')).catch(mostrarErro):msgLogin('Digite seu e-mail acima.');
+window.fbOut=()=>signOut(authFb);
+onAuthStateChanged(authFb,async u=>{
+ window.escalaUser=u?{uid:u.uid,email:u.email}:null;
+ if(u){const ref=doc(dbFb,'users',u.uid,'escala','data');
+  window.escalaCloud={set:d=>setDoc(ref,d,{merge:true})};
+  try{const s=await getDoc(ref);if(s.exists()&&s.data().ajustes)window.aplicarAjustesNuvem(s.data().ajustes)}catch(e){}
+ }else{window.escalaCloud=null}
+ if(window.render)window.render();
+});
+</script>
+</body>
+</html>
