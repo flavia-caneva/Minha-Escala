@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Minha Escala</title>
 <meta name="app-version" content="1.0">
-<meta name="theme-color" content="#6d28a8">
+<meta name="theme-color" content="#374151">
 <meta name="description" content="Minha Escala — plantões e folgas da letra D, dezembro de 2026 a dezembro de 2027.">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--roxo:#6d28a8;--roxo2:#f3e8fd;--dia:#f59e0b;--dia2:#fef3c7;--noite:#1e3a5f;--noite2:#dbeafe;--folga:#16a34a;--folga2:#dcfce7;--tx:#221733;--mu:#6b6480;--bd:#e6ddf2;--card:#fff;--bg:#faf7ff}
+:root{--roxo:#374151;--roxo2:#f3f4f6;--dia:#f59e0b;--dia2:#fef3c7;--noite:#1e3a5f;--noite2:#dbeafe;--folga:#16a34a;--folga2:#dcfce7;--tx:#111827;--mu:#6b7280;--bd:#e5e7eb;--card:#fff;--bg:#f9fafb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 main{max-width:640px;margin:0 auto;padding:14px}
 h1{font-size:24px;margin:4px 0 2px}h2{font-size:18px;margin:0 0 8px}
 .mu{color:var(--mu);font-size:14px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(109,40,168,.06)}
-.hero{border-radius:20px;padding:20px;color:#fff;margin-bottom:12px;background:linear-gradient(135deg,#7c3aed,#6d28a8)}
+.hero{border-radius:20px;padding:20px;color:#fff;margin-bottom:12px;background:linear-gradient(135deg,#4b5563,#374151)}
 .hero.dia{background:linear-gradient(135deg,#f59e0b,#d97706)}
 .hero.noite{background:linear-gradient(135deg,#1e3a5f,#0f2440)}
 .hero.folga{background:linear-gradient(135deg,#22c55e,#15803d)}
@@ -43,13 +43,13 @@ input,select,textarea{font:inherit;color:var(--tx);background:#fff;border:1px so
 .cal .day.folga{background:var(--folga2);border-color:#86efac}
 .cal .day.fora{opacity:.35}
 .cal .day.hoje{outline:3px solid var(--roxo);outline-offset:-1px}
-.cal .day.ajuste{box-shadow:inset 0 0 0 2px #db2777}
+.cal .day.ajuste{box-shadow:inset 0 0 0 2px #6b7280}
 .cal .day .fer{position:absolute;top:2px;right:4px;font-size:10px}
-.cal .day .fds{position:absolute;top:2px;left:4px;width:6px;height:6px;border-radius:50%;background:#c4b5fd}
+.cal .day .fds{position:absolute;top:2px;left:4px;width:6px;height:6px;border-radius:50%;background:#d1d5db}
 .li{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid var(--bd);align-items:center}
 .li:last-child{border-bottom:0}
 .tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
-.tag.dia{background:var(--dia2);color:#92400e}.tag.noite{background:var(--noite2);color:var(--noite)}.tag.folga{background:var(--folga2);color:#166534}.tag.ajuste{background:#fce7f3;color:#9d174d}
+.tag.dia{background:var(--dia2);color:#92400e}.tag.noite{background:var(--noite2);color:var(--noite)}.tag.folga{background:var(--folga2);color:#166534}.tag.ajuste{background:#f3f4f6;color:#374151}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--bd);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
 nav button{flex:1;background:none;color:var(--mu);font-size:11px;padding:6px 2px;font-weight:600;min-height:52px}
 nav button b{display:block;font-size:20px}nav button.on{color:var(--roxo)}
@@ -98,7 +98,7 @@ function rotulo(t){return t==='dia'?'Plantão de Dia · 07–19':t==='noite'?'Pl
 function emoji(t){return t==='dia'?'☀️':t==='noite'?'🌙':'🌿'}
 function salvar(){try{localStorage.setItem('minha-escala-ajustes',JSON.stringify(ajustes))}catch(e){} if(window.escalaCloud)window.escalaCloud.set({ajustes:ajustes,atualizadoEm:Date.now()}).catch(function(){})}
 function proximo(de,tipo){var s=de;for(var i=0;i<400;i++){s=addDias(s,1);if(!naEscala(s))return null;var t=efetivo(s);if(tipo==='plantao'&&t!=='folga')return s;if(tipo==='folga'&&t==='folga')return s}return null}
-function legenda(){return '<div class="legenda"><span><i class="dot" style="background:var(--dia)"></i>☀️ Dia 07–19</span><span><i class="dot" style="background:var(--noite)"></i>🌙 Noite 19–07</span><span><i class="dot" style="background:var(--folga)"></i>🌿 Folga</span><span>⭐ feriado</span><span><i class="dot" style="background:#db2777"></i>ajuste seu</span></div>'}
+function legenda(){return '<div class="legenda"><span><i class="dot" style="background:var(--dia)"></i>☀️ Dia 07–19</span><span><i class="dot" style="background:var(--noite)"></i>🌙 Noite 19–07</span><span><i class="dot" style="background:var(--folga)"></i>🌿 Folga</span><span>⭐ feriado</span><span><i class="dot" style="background:#6b7280"></i>ajuste seu</span></div>'}
 function cartaoDia(titulo,s){if(!s)return '<div class="card"><h2>'+titulo+'</h2><div class="mu">Fora do período da escala (até 31/12/2027).</div></div>';var t=efetivo(s);return '<div class="card"><h2>'+titulo+'</h2><div style="font-size:20px;font-weight:800">'+emoji(t)+' '+rotulo(t)+'</div><div class="mu">'+fmt(s)+(FERIADOS[s]?' · ⭐ '+esc(FERIADOS[s]):'')+'</div>'+(ajustes[s]?'<div style="margin-top:6px"><span class="tag ajuste">ajuste seu</span> <span class="mu">escala original: '+rotulo(base(s))+'</span></div>':'')+'</div>'}
 function vInicio(){var h=hoje(),dentro=naEscala(h),t=dentro?efetivo(h):null;
  var hero=dentro?'<div class="hero '+t+'"><div class="sub">Hoje · '+fmt(h)+'</div><div class="big">'+emoji(t)+' '+(t==='folga'?'Hoje é folga!':rotulo(t))+'</div><div class="sub">'+(t==='dia'?'Plantão das 07h às 19h':t==='noite'?'Plantão das 19h às 07h':'Aproveite seu descanso 🌿')+(FERIADOS[h]?' · ⭐ '+esc(FERIADOS[h]):'')+'</div></div>'

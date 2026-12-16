@@ -5,8 +5,8 @@
   "scope": ".",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#6d28a8",
-  "theme_color": "#6d28a8",
+  "background_color": "#374151",
+  "theme_color": "#374151",
   "lang": "pt-BR",
   "description": "Plantões e folgas da letra D, dezembro de 2026 a dezembro de 2027.",
   "icons": [
