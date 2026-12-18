@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Minha Escala</title>
-<meta name="app-version" content="1.0">
+<meta name="app-version" content="1.1">
 <meta name="theme-color" content="#374151">
 <meta name="description" content="Minha Escala — plantões e folgas da letra D, dezembro de 2026 a dezembro de 2027.">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -65,11 +65,12 @@ nav button b{display:block;font-size:20px}nav button.on{color:var(--roxo)}
 </style>
 </head>
 <body>
+<div id="avisoOffline" role="status" style="display:none;max-width:640px;margin:14px auto 0;padding:0 14px"><div style="background:#fef3c7;border:1px solid #fcd34d;color:#713f12;border-radius:14px;padding:12px 14px;font-size:15px">📴 <b>Sem internet agora — tá tudo bem.</b> A escala, o calendário, os próximos dias e suas trocas e observações funcionam aqui no aparelho e ficam salvos. Só entrar na conta e sincronizar com a nuvem esperam a internet voltar — aí sincroniza sozinho.</div></div>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <script>
-/* Minha Escala v1.0 — letra D, dez/2026 (do dia 16) a dez/2027.
+/* Minha Escala v1.1 (offline) — letra D, dez/2026 (do dia 16) a dez/2027.
    Dados extraídos do PDF oficial da escala, sem extrapolar. */
 var ESCALA={"2026-12-16": "dia", "2026-12-19": "dia", "2026-12-20": "dia", "2026-12-21": "dia", "2026-12-24": "dia", "2026-12-25": "dia", "2026-12-28": "noite", "2026-12-29": "noite", "2026-12-30": "noite", "2027-01-02": "noite", "2027-01-03": "noite", "2027-01-07": "noite", "2027-01-08": "noite", "2027-01-12": "dia", "2027-01-13": "dia", "2027-01-16": "dia", "2027-01-17": "dia", "2027-01-18": "dia", "2027-01-21": "dia", "2027-01-22": "dia", "2027-01-25": "noite", "2027-01-26": "noite", "2027-01-27": "noite", "2027-01-30": "noite", "2027-01-31": "noite", "2027-02-04": "noite", "2027-02-05": "noite", "2027-02-09": "dia", "2027-02-10": "dia", "2027-02-13": "dia", "2027-02-14": "dia", "2027-02-15": "dia", "2027-02-18": "dia", "2027-02-19": "dia", "2027-02-22": "noite", "2027-02-23": "noite", "2027-02-24": "noite", "2027-02-27": "noite", "2027-02-28": "noite", "2027-03-04": "noite", "2027-03-05": "noite", "2027-03-09": "dia", "2027-03-10": "dia", "2027-03-13": "dia", "2027-03-14": "dia", "2027-03-15": "dia", "2027-03-18": "dia", "2027-03-19": "dia", "2027-03-22": "noite", "2027-03-23": "noite", "2027-03-24": "noite", "2027-03-27": "noite", "2027-03-28": "noite", "2027-04-01": "noite", "2027-04-02": "noite", "2027-04-06": "dia", "2027-04-07": "dia", "2027-04-10": "dia", "2027-04-11": "dia", "2027-04-12": "dia", "2027-04-15": "dia", "2027-04-16": "dia", "2027-04-19": "noite", "2027-04-20": "noite", "2027-04-21": "noite", "2027-04-24": "noite", "2027-04-25": "noite", "2027-04-29": "noite", "2027-04-30": "noite", "2027-05-04": "dia", "2027-05-05": "dia", "2027-05-08": "dia", "2027-05-09": "dia", "2027-05-10": "dia", "2027-05-13": "dia", "2027-05-14": "dia", "2027-05-17": "noite", "2027-05-18": "noite", "2027-05-19": "noite", "2027-05-22": "noite", "2027-05-23": "noite", "2027-05-27": "noite", "2027-05-28": "noite", "2027-06-01": "dia", "2027-06-02": "dia", "2027-06-05": "dia", "2027-06-06": "dia", "2027-06-07": "dia", "2027-06-10": "dia", "2027-06-11": "dia", "2027-06-14": "noite", "2027-06-15": "noite", "2027-06-16": "noite", "2027-06-19": "noite", "2027-06-20": "noite", "2027-06-24": "noite", "2027-06-25": "noite", "2027-06-29": "dia", "2027-06-30": "dia", "2027-07-03": "dia", "2027-07-04": "dia", "2027-07-05": "dia", "2027-07-08": "dia", "2027-07-09": "dia", "2027-07-12": "noite", "2027-07-13": "noite", "2027-07-14": "noite", "2027-07-17": "noite", "2027-07-18": "noite", "2027-07-22": "noite", "2027-07-23": "noite", "2027-07-27": "dia", "2027-07-28": "dia", "2027-07-31": "dia", "2027-08-01": "dia", "2027-08-02": "dia", "2027-08-05": "dia", "2027-08-06": "dia", "2027-08-09": "noite", "2027-08-10": "noite", "2027-08-11": "noite", "2027-08-14": "noite", "2027-08-15": "noite", "2027-08-19": "noite", "2027-08-20": "noite", "2027-08-24": "dia", "2027-08-25": "dia", "2027-08-28": "dia", "2027-08-29": "dia", "2027-08-30": "dia", "2027-09-02": "dia", "2027-09-03": "dia", "2027-09-06": "noite", "2027-09-07": "noite", "2027-09-08": "noite", "2027-09-11": "noite", "2027-09-12": "noite", "2027-09-16": "noite", "2027-09-17": "noite", "2027-09-21": "dia", "2027-09-22": "dia", "2027-09-25": "dia", "2027-09-26": "dia", "2027-09-27": "dia", "2027-09-30": "dia", "2027-10-01": "dia", "2027-10-04": "noite", "2027-10-05": "noite", "2027-10-06": "noite", "2027-10-09": "noite", "2027-10-10": "noite", "2027-10-14": "noite", "2027-10-15": "noite", "2027-10-19": "dia", "2027-10-20": "dia", "2027-10-23": "dia", "2027-10-24": "dia", "2027-10-25": "dia", "2027-10-28": "dia", "2027-10-29": "dia", "2027-11-01": "noite", "2027-11-02": "noite", "2027-11-03": "noite", "2027-11-06": "noite", "2027-11-07": "noite", "2027-11-11": "noite", "2027-11-12": "noite", "2027-11-16": "dia", "2027-11-17": "dia", "2027-11-20": "dia", "2027-11-21": "dia", "2027-11-22": "dia", "2027-11-25": "dia", "2027-11-26": "dia", "2027-11-29": "noite", "2027-11-30": "noite", "2027-12-01": "noite", "2027-12-04": "noite", "2027-12-05": "noite", "2027-12-09": "noite", "2027-12-10": "noite", "2027-12-14": "dia", "2027-12-15": "dia", "2027-12-18": "dia", "2027-12-19": "dia", "2027-12-20": "dia", "2027-12-23": "dia", "2027-12-24": "dia", "2027-12-27": "noite", "2027-12-28": "noite", "2027-12-29": "noite"};
 var INICIO='2026-12-16', FIM='2027-12-31';
@@ -96,7 +97,15 @@ function base(s){return ESCALA[s]||'folga'}
 function efetivo(s){var a=ajustes[s];if(a&&a.tipo){if(a.tipo==='folga-extra'||a.tipo==='troca-folga')return'folga';if(a.tipo==='plantao-dia'||a.tipo==='troca-dia')return'dia';if(a.tipo==='plantao-noite'||a.tipo==='troca-noite')return'noite'}return base(s)}
 function rotulo(t){return t==='dia'?'Plantão de Dia · 07–19':t==='noite'?'Plantão de Noite · 19–07':'Folga'}
 function emoji(t){return t==='dia'?'☀️':t==='noite'?'🌙':'🌿'}
-function salvar(){try{localStorage.setItem('minha-escala-ajustes',JSON.stringify(ajustes))}catch(e){} if(window.escalaCloud)window.escalaCloud.set({ajustes:ajustes,atualizadoEm:Date.now()}).catch(function(){})}
+/* v1.1 · offline: fila de sincronização. Troca/observação feita sem
+   internet fica salva neste aparelho (marcada como pendente) e sobe
+   sozinha para a nuvem quando a internet voltar. */
+function isOff(){return navigator.onLine===false}
+function pendSync(v){try{if(v===undefined)return localStorage.getItem('minha-escala-pendente')==='1';if(v)localStorage.setItem('minha-escala-pendente','1');else localStorage.removeItem('minha-escala-pendente')}catch(e){}return !!v}
+function sincronizar(){if(isOff()||!window.escalaCloud||!pendSync())return;window.escalaCloud.set({ajustes:ajustes,atualizadoEm:Date.now()}).then(function(){pendSync(false)}).catch(function(){pendSync(true)})}
+function salvar(){try{localStorage.setItem('minha-escala-ajustes',JSON.stringify(ajustes))}catch(e){}
+ if(window.escalaCloud&&!isOff()){window.escalaCloud.set({ajustes:ajustes,atualizadoEm:Date.now()}).then(function(){pendSync(false)}).catch(function(){pendSync(true)})}
+ else pendSync(true)}
 function proximo(de,tipo){var s=de;for(var i=0;i<400;i++){s=addDias(s,1);if(!naEscala(s))return null;var t=efetivo(s);if(tipo==='plantao'&&t!=='folga')return s;if(tipo==='folga'&&t==='folga')return s}return null}
 function legenda(){return '<div class="legenda"><span><i class="dot" style="background:var(--dia)"></i>☀️ Dia 07–19</span><span><i class="dot" style="background:var(--noite)"></i>🌙 Noite 19–07</span><span><i class="dot" style="background:var(--folga)"></i>🌿 Folga</span><span>⭐ feriado</span><span><i class="dot" style="background:#6b7280"></i>ajuste seu</span></div>'}
 function cartaoDia(titulo,s){if(!s)return '<div class="card"><h2>'+titulo+'</h2><div class="mu">Fora do período da escala (até 31/12/2027).</div></div>';var t=efetivo(s);return '<div class="card"><h2>'+titulo+'</h2><div style="font-size:20px;font-weight:800">'+emoji(t)+' '+rotulo(t)+'</div><div class="mu">'+fmt(s)+(FERIADOS[s]?' · ⭐ '+esc(FERIADOS[s]):'')+'</div>'+(ajustes[s]?'<div style="margin-top:6px"><span class="tag ajuste">ajuste seu</span> <span class="mu">escala original: '+rotulo(base(s))+'</span></div>':'')+'</div>'}
@@ -153,8 +162,17 @@ window.render=function(){var app=document.getElementById('app');
  app.innerHTML=tab==='inicio'?vInicio():tab==='calendario'?vCalendario():vLista();
  var nav=[['inicio','🏠','Início'],['calendario','🗓️','Calendário'],['lista','📋','Próximos']];
  document.getElementById('nav').innerHTML=nav.map(function(n){return '<button class="'+(tab===n[0]?'on':'')+'" onclick="go(\''+n[0]+'\')"><b>'+n[1]+'</b>'+n[2]+'</button>'}).join('')}
-window.aplicarAjustesNuvem=function(nuvem){if(nuvem&&typeof nuvem==='object'){ajustes=nuvem;try{localStorage.setItem('minha-escala-ajustes',JSON.stringify(ajustes))}catch(e){}render()}};
-render();
+window.aplicarAjustesNuvem=function(nuvem){
+ /* se há ajuste feito offline esperando subir, ele é o mais novo:
+    não deixa a cópia antiga da nuvem apagar o que foi feito aqui */
+ if(pendSync()){sincronizar();return}
+ if(nuvem&&typeof nuvem==='object'){ajustes=nuvem;try{localStorage.setItem('minha-escala-ajustes',JSON.stringify(ajustes))}catch(e){}render()}};
+/* offline: banner carinhoso quando cair a internet; some quando
+   voltar, e o que ficou pendente sincroniza sozinho. */
+function atualizarAvisoOffline(){var e=document.getElementById('avisoOffline');if(e)e.style.display=navigator.onLine?'none':'block'}
+window.addEventListener('online',function(){atualizarAvisoOffline();sincronizar()});
+window.addEventListener('offline',atualizarAvisoOffline);
+render();atualizarAvisoOffline();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
 <script type="module">
